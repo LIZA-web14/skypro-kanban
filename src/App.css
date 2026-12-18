@@ -1,3 +1,12 @@
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 70px);
+  font-size: 20px;
+  font-weight: 600;
+  color: #565eef;
+}
 * {
     margin: 0;
     padding: 0;
@@ -777,7 +786,7 @@ body {
     padding: 0;
 }
 .header__pop-user-set {
-    display: none;
+    display: block;
     position: absolute;
     top: 61px;
     right: 0;
