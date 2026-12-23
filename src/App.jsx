@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import './App.css';
 import Header from './components/Header/Header'; // проверьте путь, чтобы он совпадал с вашими папками
 import Main from './components/Main/Main.jsx';
@@ -5,7 +6,18 @@ import PopUser from './components/Popups/PopUser/PopUser';
 import PopNewCard from './components/Popups/PopNewCard/PopNewCard';
 import PopBrowse from './components/Popups/PopBrowse/PopBrowse';
 
+import { cardList } from './data';
+
 function App() {
+   const [isLoading, setIsLoading] = useState(true); 
+   useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div className="wrapper">
       <PopUser />
@@ -13,7 +25,11 @@ function App() {
       <PopBrowse />
 
       <Header />
-      <Main />
+      {isLoading ? (
+  <div className="loading">Данные загружаются</div>
+   ) : (
+  <Main cards={cardList} />
+  )}
     </div>
   );
 }
