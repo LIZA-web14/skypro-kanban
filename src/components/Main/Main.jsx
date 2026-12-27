@@ -1,4 +1,7 @@
 import Column from '../Column/Column';
+import { Container } from "../Common/Common.styled";
+import { StyledMain, MainBlock, MainContent } from "./Main.styled";
+
 
 const statusList = [
   "Без статуса",
@@ -10,23 +13,21 @@ const statusList = [
 
 function Main({ cards = [] }) {
   return (
-    <main className="main">
-      <div className="container">
-        <div className="main__block">
-          <div className="main__content">
-            {
-              statusList.map((status) =>(
-                <Column
+    <StyledMain>
+      <Container>
+        <MainBlock>
+          <MainContent>
+            {statusList.map((status) => (
+              <Column
                 key={status}
                 title={status}
                 cardList={cards.filter((card) => card.status === status)}
               />
-              ))
-            }
-          </div>
-        </div>
-      </div>
-    </main>
+            ))}
+          </MainContent>
+        </MainBlock>
+      </Container>
+    </StyledMain>
   );
 }
 
