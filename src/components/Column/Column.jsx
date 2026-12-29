@@ -1,26 +1,25 @@
 import Card from '../Card/Card';
+import { MainColumn, ColumnTitle, Cards } from "./Column.styled";
 
 function Column({ title = "Без статуса", cardList = [] }) {
-  return (
-    <div className="main__column column">
-      <div className="column__title">
+   return (
+    <MainColumn>
+      <ColumnTitle>
         <p>{title}</p>
-      </div>
-      <div className="cards">
-        { cardList.map((card) => (
-            <Card 
-             key={card.id}
+      </ColumnTitle>
+      <Cards>
+        {cardList.map((card) => (
+          <Card
+            key={card.id}
             topic={card.topic}
             title={card.title}
             date={card.date}
-            />
-
-          ))
-        }
-        
-      </div>
-    </div>
+          />
+        ))}
+      </Cards>
+    </MainColumn>
   );
+
 }
 
 export default Column;

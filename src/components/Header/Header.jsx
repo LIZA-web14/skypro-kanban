@@ -1,47 +1,70 @@
-import { useState } from "react"
+import { useState } from "react";
+import { Container } from "../Common/Common.styled";
+import {
+  StyledHeader,
+  HeaderBlock,
+  Logo,
+  LogoDark,
+  Nav,
+  Button,
+  Link,
+  User,
+  PopUserSet,
+  PopupName,
+  PopupMail,
+  PopupTheme,
+  Checkbox,
+  ExitButton,
+} from "./Header.styled";
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
   function togglePopup() {
-  if (isOpen === false) {
-    setIsOpen(true);   // было закрыто → открываем
-  } else {
-    setIsOpen(false);  // было открыто → закрываем
+    if (isOpen === false) {
+      setIsOpen(true); // было закрыто → открываем
+    } else {
+      setIsOpen(false); // было открыто → закрываем
+    }
   }
-}
-    return(
-    <header className="header">
-        <div className="container">
-          <div className="header__block">
-            <div className="header__logo _show _light">
-              <a href="" target="_self"><img src="/images/logo.png" alt="logo" /></a>
-            </div>
-            <div className="header__logo _dark">
-              <a href="" target="_self"><img src="/images/logo_dark.png" alt="logo" /></a>
-            </div>
-            <nav className="header__nav">
-              <button className="header__btn-main-new _hover01" id="btnMainNew">
-                <a href="#popNewCard">Создать новую задачу</a>
-              </button>
-              <a href="#user-set-target" className="header__user _hover02" onClick={togglePopup}>Ivan Ivanov</a>
-              {isOpen && (
-              <div className="header__pop-user-set pop-user-set" id="user-set-target">
-                <p className="pop-user-set__name" >Ivan Ivanov</p>
-                <p className="pop-user-set__mail">ivan.ivanov@gmail.com</p>
-                <div className="pop-user-set__theme">
+
+  return (
+    <StyledHeader>
+      <Container>
+        <HeaderBlock>
+          <Logo>
+            <a href="" target="_self">
+              <img src="/images/logo.png" alt="logo" />
+            </a>
+          </Logo>
+          <LogoDark>
+            <a href="" target="_self">
+              <img src="/images/logo_dark.png" alt="logo" />
+            </a>
+          </LogoDark>
+          <Nav>
+            <Button id="btnMainNew">
+              <Link href="#popNewCard">Создать новую задачу</Link>
+            </Button>
+            <User onClick={togglePopup}>Ivan Ivanov</User>
+            {isOpen && (
+              <PopUserSet>
+                <PopupName>Ivan Ivanov</PopupName>
+                <PopupMail>ivan.ivanov@gmail.com</PopupMail>
+                <PopupTheme>
                   <p>Темная тема</p>
-                  <input type="checkbox" className="checkbox" name="checkbox" />
-                </div>
-                <button type="button" className="_hover03"><a href="#popExit">Выйти</a></button>
-
-              </div>
-              )}
-            </nav>
-          </div>
-        </div>
-      </header>
-    )
-
+                  <Checkbox type="checkbox" name="checkbox" />
+                </PopupTheme>
+                <ExitButton type="button">
+                  <a href="#popExit">Выйти</a>
+                </ExitButton>
+              </PopUserSet>
+            )}
+          </Nav>
+        </HeaderBlock>
+      </Container>
+    </StyledHeader>
+  );
 }
+
 export default Header;
