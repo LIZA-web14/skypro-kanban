@@ -66,13 +66,11 @@ export const PopExitFormGroup = styled.div`
   }
 `;
 
-// Кнопка "Да, выйти" — один в один из .pop-exit__exit-yes
-export const PopExitYes = styled.button`
+// Базовая кнопка — общие стили для обеих кнопок
+const PopExitButton = styled.button`
   width: 153px;
   height: 30px;
-  background-color: #565eef;
   border-radius: 4px;
-  border: none;
   outline: none;
   display: flex;
   align-items: center;
@@ -81,57 +79,52 @@ export const PopExitYes = styled.button`
   line-height: 21px;
   font-weight: 500;
   letter-spacing: -0.14px;
-  color: #ffffff;
-  margin-right: 10px;
 
   a {
     width: 100%;
     height: 100%;
-    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-
-  /* ховер из класса _hover01, который был на кнопке */
-  &:hover {
-    background-color: #33399b;
   }
 
   @media only screen and (max-width: 375px) {
     width: 100%;
     height: 40px;
+  }
+`;
+// Кнопка "Да, выйти"
+export const PopExitYes = styled(PopExitButton)`
+  background-color: #565eef;
+  border: none;
+  color: #ffffff;
+  margin-right: 10px;
+
+  a {
+    color: #ffffff;
+  }
+
+  &:hover {
+    background-color: #33399b;
+  }
+
+  @media only screen and (max-width: 375px) {
     margin-right: 0;
     margin-bottom: 10px;
   }
 `;
 
-// Кнопка "Нет, остаться" — один в один из .pop-exit__exit-no
-export const PopExitNo = styled.button`
-  width: 153px;
-  height: 30px;
+
+// Кнопка "Нет, остаться" — расширяет PopExitButton, только отличия
+export const PopExitNo = styled(PopExitButton)`
   background-color: transparent;
-  border-radius: 4px;
   border: 0.7px solid #565eef;
-  outline: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  line-height: 21px;
-  font-weight: 500;
-  letter-spacing: -0.14px;
+  color: #565eef;
 
   a {
-    width: 100%;
-    height: 100%;
     color: #565eef;
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
 
-  /* ховеры из класса _hover03 */
   &:hover {
     background-color: #33399b;
     color: #ffffff;
@@ -139,10 +132,5 @@ export const PopExitNo = styled.button`
 
   &:hover a {
     color: #ffffff;
-  }
-
-  @media only screen and (max-width: 375px) {
-    width: 100%;
-    height: 40px;
   }
 `;
